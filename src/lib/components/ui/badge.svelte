@@ -14,12 +14,12 @@
   } = $props();
 
   const variants: Record<string, string> = {
-    default: 'bg-[var(--primary)] text-[var(--primary-foreground)]',
-    secondary: 'bg-[var(--secondary)] text-[var(--secondary-foreground)]',
-    destructive: 'bg-[var(--destructive)] text-[var(--destructive-foreground)]',
-    outline: 'text-[var(--foreground)] border border-current',
-    success: 'bg-[var(--success)] text-white',
-    warning: 'bg-[var(--warning)] text-black'
+    default: 'bg-[var(--foreground)] text-[var(--background)]',
+    secondary: 'bg-[var(--muted)] text-[var(--foreground)]',
+    destructive: 'bg-[var(--destructive)]/10 text-[var(--destructive)] border border-[var(--destructive)]/20',
+    outline: 'text-[var(--foreground)] border border-[var(--border)]',
+    success: 'bg-[var(--success)]/10 text-[var(--success)] border border-[var(--success)]/20',
+    warning: 'bg-[var(--warning)]/10 text-[var(--warning)] border border-[var(--warning)]/20'
   };
 </script>
 

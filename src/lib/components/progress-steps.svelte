@@ -34,21 +34,25 @@
       <div class="flex flex-col items-center flex-1">
         <div class="flex items-center w-full">
           {#if index > 0}
-            <div class={cn('h-1 flex-1 transition-colors', isActive ? 'bg-[var(--primary)]' : 'bg-[var(--border)]')}></div>
+            <div class={cn('h-1 flex-1 rounded-full transition-all duration-500', isActive ? 'bg-[var(--foreground)]' : 'bg-[var(--muted)]')}></div>
           {/if}
           <div class={cn(
-            'w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium transition-colors shrink-0',
-            isCurrent ? 'bg-[var(--primary)] text-white ring-4 ring-[var(--primary)]/20' :
-            isActive ? 'bg-[var(--primary)] text-white' :
-            'bg-[var(--secondary)] text-[var(--muted-foreground)]'
+            'w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold transition-all duration-300 shrink-0',
+            isCurrent ? 'bg-[var(--foreground)] text-[var(--background)] ring-4 ring-[var(--foreground)]/10' :
+            isActive ? 'bg-[var(--foreground)] text-[var(--background)]' :
+            'bg-[var(--muted)] text-[var(--muted-foreground)]'
           )}>
-            {index + 1}
+            {#if isActive && !isCurrent}
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            {:else}
+              {index + 1}
+            {/if}
           </div>
           {#if index < steps.length - 1}
-            <div class={cn('h-1 flex-1 transition-colors', isActive && statusOrder[steps[index + 1].status] <= currentIndex ? 'bg-[var(--primary)]' : 'bg-[var(--border)]')}></div>
+            <div class={cn('h-1 flex-1 rounded-full transition-all duration-500', isActive && statusOrder[steps[index + 1].status] <= currentIndex ? 'bg-[var(--foreground)]' : 'bg-[var(--muted)]')}></div>
           {/if}
         </div>
-        <span class={cn('text-xs mt-2 text-center', isActive ? 'text-[var(--foreground)] font-medium' : 'text-[var(--muted-foreground)]')}>
+        <span class={cn('text-xs mt-2.5 text-center transition-colors', isActive ? 'text-[var(--foreground)] font-medium' : 'text-[var(--muted-foreground)]')}>
           {step.label}
         </span>
       </div>
