@@ -308,9 +308,9 @@
       <div>
         <h4 class="font-semibold text-[var(--foreground)] mb-4 text-sm">Layanan</h4>
         <ul class="space-y-2.5 text-sm text-[var(--muted-foreground)]">
+          <li><a href="/fitur" class="hover:text-[var(--foreground)] transition-colors">Fitur</a></li>
+          <li><a href="/cara-kerja" class="hover:text-[var(--foreground)] transition-colors">Cara Kerja</a></li>
           <li><a href="/transaction" class="hover:text-[var(--foreground)] transition-colors">Buat Transaksi</a></li>
-          <li><a href="/dashboard" class="hover:text-[var(--foreground)] transition-colors">Dashboard</a></li>
-          <li><a href="/" class="hover:text-[var(--foreground)] transition-colors">Biaya</a></li>
         </ul>
       </div>
       <div>
